@@ -18,15 +18,23 @@ the code, the tests, a README with sample output, a requirements checklist and m
 | 4 | Intro to Data Engineering | Oct 27 | [`assignment4`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment4) | [assignment4/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment4/assignment4) | [#4](https://github.com/ba-00001/brian-bazurto-python-v2/pull/4) | PR |
 | 5 | Data Cleaning and Validation | Nov 3 | [`assignment5`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment5) | [assignment5/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment5/assignment5) | [#5](https://github.com/ba-00001/brian-bazurto-python-v2/pull/5) | Kaggle notebook + PR |
 | 6 | Data Wrangling and Aggregation | Nov 10 | [`assignment6`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment6) | [assignment6/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment6/assignment6) | [#6](https://github.com/ba-00001/brian-bazurto-python-v2/pull/6) | Kaggle notebook + PR |
-| 7–11 | Visualization, web scraping, SQL | Nov 17 – Dec 15 | — | — | — | not started |
+| 7 | Intro to Data Visualization | Nov 17 | [`assignment7`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment7) | [assignment7/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment7/assignment7) | [#13](https://github.com/ba-00001/brian-bazurto-python-v2/pull/13) | Kaggle notebook + capstone |
+| 8 | Intro to Web Scraping | Nov 24 | [`assignment8`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment8) | [assignment8/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment8/assignment8) | [#14](https://github.com/ba-00001/brian-bazurto-python-v2/pull/14) | PR + web scraping capstone PR + final Kaggle capstone |
+| 9 | Intro to Databases and SQL | Dec 1 | [`assignment9`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment9) | [assignment9/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment9/assignment9) | [#15](https://github.com/ba-00001/brian-bazurto-python-v2/pull/15) | PR + capstone database PR |
+| 10 | Advanced SQL and Database Integration | Dec 8 | [`assignment10`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment10) | [assignment10/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment10/assignment10) | [#16](https://github.com/ba-00001/brian-bazurto-python-v2/pull/16) | PR + capstone database PR |
+| 11 | Advanced Data Visualization Techniques | Dec 15 | [`assignment11`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment11) | [assignment11/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment11/assignment11) | [#17](https://github.com/ba-00001/brian-bazurto-python-v2/pull/17) | Capstone repo + final PR (warm-up optional) |
 
 Pull requests stay **open** until the reviewer approves them; merging is done after approval.
 
 ## Final project (capstone)
 
 The Kaggle data pipeline capstone uses the **Global Superstore** dataset. It starts in Week 5 and grows every week.
-The notebook source is in [`final-project/`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment6/final-project) (Week 5 version on the
-`assignment5` branch, Week 6 version on `assignment6`); the live version is the Kaggle notebook linked in its README.
+The notebook source is in [`final-project/`](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment8/final-project) (Week 5 version on the
+`assignment5` branch, Week 6 version on `assignment6`, final Week 7–8 version on `assignment7`/`assignment8`); the live version is the Kaggle notebook linked in its README.
+
+## Web scraping capstone
+
+The second capstone (weeks 8–11) is in its own repository: [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone). Selenium scraper, pandas cleaning, SQLite database and a Streamlit dashboard.
 
 ## Running locally
 
