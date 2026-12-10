@@ -10,13 +10,8 @@ This README is the single link I submit for Week 8. Every deliverable is linked 
 
 | Deliverable | Link |
 |---|---|
-| Pull request (code + review) | [#14](https://github.com/ba-00001/brian-bazurto-python-v2/pull/14) |
+| **Pull request** (code + review) | [#14](https://github.com/ba-00001/brian-bazurto-python-v2/pull/14) |
 | Folder on branch `assignment8` | [assignment8/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment8/assignment8) |
-| **Web scraping capstone** — pull request (scraping + cleaning) | [ctd-weather-scraping-capstone#1](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/1) |
-| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
-| **Kaggle capstone, final** — Kaggle (public) | [ctd-python-data-pipeline](https://www.kaggle.com/code/acerpc/ctd-python-data-pipeline) |
-| Kaggle capstone, final — Colab copy (public) | [Open in Colab](https://colab.research.google.com/drive/1MGrfPSqD2yLZY86RXmLpCQTX4MDXH3wu) |
-| Kaggle capstone — notebook source + README | [final-project/](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/final-project/README.md) |
 | `challenges.txt` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/challenges.txt) |
 | `ethical_scraping.txt` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/ethical_scraping.txt) |
 | `get_books.csv` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/get_books.csv) |
@@ -24,13 +19,19 @@ This README is the single link I submit for Week 8. Every deliverable is linked 
 | `get_books.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/get_books.py) |
 | `owasp_top_10.csv` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/owasp_top_10.csv) |
 | `owasp_top_10.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/assignment8/owasp_top_10.py) |
+| Web scraping capstone — pull request (scraping + cleaning) | [ctd-weather-scraping-capstone#1](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/1) |
+| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
+| Kaggle capstone, final — Kaggle (public) | [ctd-python-data-pipeline](https://www.kaggle.com/code/acerpc/ctd-python-data-pipeline) |
+| Kaggle capstone, final — Colab copy (public) | [Open in Colab](https://colab.research.google.com/drive/1MGrfPSqD2yLZY86RXmLpCQTX4MDXH3wu) |
+| Kaggle capstone — notebook source + README | [final-project/](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment8/final-project/README.md) |
+| AI review (AIRHub) | Passed, no revision needed (Dec 10, 2026) |
 | Mindset response | [Information Literacy](#mindset-response--information-literacy) |
 | Lesson page (CTD Learns) | [Week 8](https://classes.codethedream.org/course/python-100-v2/python-for-data-analysis-26.4?week=8&lesson=Intro%20to%20Web%20Scraping) |
 
 ## Files
 
-| File | What it is | Tasks |
-|------|------------|-------|
+| File | What it does | Task |
+|------|--------------|------|
 | [`get_books.py`](get_books.py) | Scrapes the Books to Scrape homepage with Selenium, builds `results` (list of dicts), prints a DataFrame, writes the CSV and JSON. My Task 1 and Task 2 notes are in the comments at the top | 1–4 |
 | [`get_books.csv`](get_books.csv) | Output: `Title,Price,Rating`, 20 rows | 4 |
 | [`get_books.json`](get_books.json) | Output: the `results` list as JSON | 4 |
@@ -49,16 +50,6 @@ python owasp_top_10.py
 ```
 
 Both scripts run Chrome headless with a normal browser user-agent. `webdriver_manager` downloads the chromedriver that matches your installed Chrome. Output files are written next to the scripts.
-
-## Task summary
-
-- **Task 1** — `books.toscrape.com/robots.txt` returns 404 Not Found, so there are no restrictions, and the site is built for scraping practice. `durhamcounty.bibliocommons.com/robots.txt` has `User-agent: *` / `Disallow: /`, so nothing there can be scraped. Noted at the top of `get_books.py`.
-- **Task 2** — Each book is an `article` with class `product_pod`. Title is the `title` attribute of the `a` inside the `h3`. Price is `p.price_color`. Rating is the second word of the `p.star-rating` class (`star-rating Three`).
-- **Task 3** — `find_elements(By.CSS_SELECTOR, "article.product_pod")` (tag + class) returns 20 elements. Each one becomes `{"Title", "Price", "Rating"}` appended to `results`, then `pd.DataFrame(results)` is printed.
-- **Task 4** — `df.to_csv("get_books.csv", index=False)` and `json.dump(results, ...)` to `get_books.json`.
-- **Task 5** — `ethical_scraping.txt`: blocked paths for everyone (`/w/`, `/api/`, `/trap/`, `Special:` pages, deletion and admin discussion pages), 33 user agents with their own rules (30 fully blocked, 2 Wikipedia bots allowed, SemrushBot with `Crawl-delay: 5`), and why robots.txt matters.
-- **Task 6** — The OWASP project page no longer lists the 10 risks, it links to the current list. The script tries the project page first, then follows the "OWASP Top 10 2025" link (XPath) and collects the 10 entries with XPath. Sidebar duplicates are skipped. Written to `owasp_top_10.csv`.
-- **Optional pagination** — Not done.
 
 ## Sample output
 
@@ -97,6 +88,16 @@ A09:2025 - Security Logging and Alerting Failures | https://top10.owasp.org/2025
 A10:2025 - Mishandling of Exceptional Conditions | https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
 Wrote 10 rows to owasp_top_10.csv
 ```
+
+## Notes
+
+- **Task 1** — `books.toscrape.com/robots.txt` returns 404 Not Found, so there are no restrictions, and the site is built for scraping practice. `durhamcounty.bibliocommons.com/robots.txt` has `User-agent: *` / `Disallow: /`, so nothing there can be scraped. Noted at the top of `get_books.py`.
+- **Task 2** — Each book is an `article` with class `product_pod`. Title is the `title` attribute of the `a` inside the `h3`. Price is `p.price_color`. Rating is the second word of the `p.star-rating` class (`star-rating Three`).
+- **Task 3** — `find_elements(By.CSS_SELECTOR, "article.product_pod")` (tag + class) returns 20 elements. Each one becomes `{"Title", "Price", "Rating"}` appended to `results`, then `pd.DataFrame(results)` is printed.
+- **Task 4** — `df.to_csv("get_books.csv", index=False)` and `json.dump(results, ...)` to `get_books.json`.
+- **Task 5** — `ethical_scraping.txt`: blocked paths for everyone (`/w/`, `/api/`, `/trap/`, `Special:` pages, deletion and admin discussion pages), 33 user agents with their own rules (30 fully blocked, 2 Wikipedia bots allowed, SemrushBot with `Crawl-delay: 5`), and why robots.txt matters.
+- **Task 6** — The OWASP project page no longer lists the 10 risks, it links to the current list. The script tries the project page first, then follows the "OWASP Top 10 2025" link (XPath) and collects the 10 entries with XPath. Sidebar duplicates are skipped. Written to `owasp_top_10.csv`.
+- **Optional pagination** — Not done.
 
 ## Requirements checklist
 
