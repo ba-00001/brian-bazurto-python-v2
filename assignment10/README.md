@@ -10,18 +10,19 @@ This README is the single link I submit for Week 10. Every deliverable is linked
 
 | Deliverable | Link |
 |---|---|
-| Pull request (code + review) | [#16](https://github.com/ba-00001/brian-bazurto-python-v2/pull/16) |
+| **Pull request** (code + review) | [#16](https://github.com/ba-00001/brian-bazurto-python-v2/pull/16) |
 | Folder on branch `assignment10` | [assignment10/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment10/assignment10) |
-| **Web scraping capstone** — database pull request | [ctd-weather-scraping-capstone#2](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
-| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
 | `advanced_sql.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment10/assignment10/advanced_sql.py) |
+| Web scraping capstone — database pull request | [ctd-weather-scraping-capstone#2](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
+| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
+| AI review (AIRHub) | Passed, no revision needed (Dec 10, 2026) |
 | Mindset response | [Peer Collaboration](#mindset-response--peer-collaboration) |
 | Lesson page (CTD Learns) | [Week 10](https://classes.codethedream.org/course/python-100-v2/python-for-data-analysis-26.4?week=10&lesson=Advanced%20SQL%20and%20Database%20Integration) |
 
 ## Files
 
-| File | What it is | Tasks |
-|------|------------|-------|
+| File | What it does | Task |
+|------|--------------|------|
 | [`advanced_sql.py`](advanced_sql.py) | Opens `../db/lesson.db`, runs Tasks 1–4, prints each result, closes the connection | 1–4 |
 
 ## How to run
@@ -35,13 +36,6 @@ python advanced_sql.py
 ```
 
 **Each run adds one new order** for Perez and Sons (with 5 line items). Running it again doesn't break anything, it just creates another order with the next `order_id`. That also changes Perez and Sons' average in Task 2 and Miranda Harris' count in Task 4 on later runs. Run `load_db.py` again (answer `y`) to reset the database.
-
-## Task summary
-
-- **Task 1** — `orders` JOIN `line_items` JOIN `products`, `SUM(p.price * li.quantity)`, `GROUP BY order_id`, `ORDER BY order_id`, `LIMIT 5`. No subquery.
-- **Task 2** — Subquery returns one row per order with `customer_id AS customer_id_b` and `SUM(...) AS total_price`. The outer query LEFT JOINs `customers` to it on `customer_id = customer_id_b`, groups by customer and returns `customer_name` and `AVG(total_price)`. Customers with no orders show `None`.
-- **Task 3** — `PRAGMA foreign_keys = 1` right after connecting. Three SELECTs get the customer_id (Perez and Sons), employee_id (Miranda Harris) and the 5 cheapest product_ids from the data. The order INSERT uses `RETURNING order_id`, then 5 line_items INSERTs with quantity 10. All of it is one transaction: `commit()` at the end, `rollback()` if anything fails. Then a SELECT with a JOIN prints line_item_id, quantity and product name for the new order.
-- **Task 4** — `employees` JOIN `orders`, `GROUP BY employee_id`, `COUNT(order_id)`, `HAVING COUNT(order_id) > 5`. Prints employee_id, first_name, last_name, count.
 
 ## Sample output
 
@@ -88,6 +82,13 @@ Task 4: employees with more than 5 orders
 ```
 
 Second run: Task 3 creates order 251 with line items 1115–1119, Miranda Harris goes to 14 orders, still 20 employees, no errors.
+
+## Notes
+
+- **Task 1** — `orders` JOIN `line_items` JOIN `products`, `SUM(p.price * li.quantity)`, `GROUP BY order_id`, `ORDER BY order_id`, `LIMIT 5`. No subquery.
+- **Task 2** — Subquery returns one row per order with `customer_id AS customer_id_b` and `SUM(...) AS total_price`. The outer query LEFT JOINs `customers` to it on `customer_id = customer_id_b`, groups by customer and returns `customer_name` and `AVG(total_price)`. Customers with no orders show `None`.
+- **Task 3** — `PRAGMA foreign_keys = 1` right after connecting. Three SELECTs get the customer_id (Perez and Sons), employee_id (Miranda Harris) and the 5 cheapest product_ids from the data. The order INSERT uses `RETURNING order_id`, then 5 line_items INSERTs with quantity 10. All of it is one transaction: `commit()` at the end, `rollback()` if anything fails. Then a SELECT with a JOIN prints line_item_id, quantity and product name for the new order.
+- **Task 4** — `employees` JOIN `orders`, `GROUP BY employee_id`, `COUNT(order_id)`, `HAVING COUNT(order_id) > 5`. Prints employee_id, first_name, last_name, count.
 
 ## Requirements checklist
 
