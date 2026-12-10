@@ -10,20 +10,21 @@ This README is the single link I submit for Week 9. Every deliverable is linked 
 
 | Deliverable | Link |
 |---|---|
-| Pull request (code + review) | [#15](https://github.com/ba-00001/brian-bazurto-python-v2/pull/15) |
+| **Pull request** (code + review) | [#15](https://github.com/ba-00001/brian-bazurto-python-v2/pull/15) |
 | Folder on branch `assignment9` | [assignment9/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment9/assignment9) |
-| **Web scraping capstone** — database pull request | [ctd-weather-scraping-capstone#2](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
-| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
 | `order_summary.csv` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment9/assignment9/order_summary.csv) |
 | `sql_intro.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment9/assignment9/sql_intro.py) |
 | `sql_intro_2.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment9/assignment9/sql_intro_2.py) |
+| Web scraping capstone — database pull request | [ctd-weather-scraping-capstone#2](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
+| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
+| AI review (AIRHub) | Passed, no revision needed (Dec 10, 2026) |
 | Mindset response | [Willingness To Experiment](#mindset-response--willingness-to-experiment) |
 | Lesson page (CTD Learns) | [Week 9](https://classes.codethedream.org/course/python-100-v2/python-for-data-analysis-26.4?week=9&lesson=Intro%20to%20Databases%20and%20SQL) |
 
 ## Files
 
-| File | What it is | Tasks |
-|------|------------|-------|
+| File | What it does | Task |
+|------|--------------|------|
 | [`sql_intro.py`](sql_intro.py) | Creates `../db/magazines.db` with 4 tables, inserts sample rows through one function per table, prints 3 queries | 1–4 |
 | [`sql_intro_2.py`](sql_intro_2.py) | JOIN from `../db/lesson.db` into a DataFrame, adds `total`, groups by `product_id`, sorts by name, writes the CSV | 5 |
 | [`order_summary.csv`](order_summary.csv) | Output of `sql_intro_2.py`: 59 products with order count, total and name | 5 |
@@ -40,14 +41,6 @@ cd assignment9
 python sql_intro.py      # creates/updates ../db/magazines.db
 python sql_intro_2.py    # reads ../db/lesson.db, writes order_summary.csv
 ```
-
-## Task summary
-
-- **Task 1** — `sqlite3.connect("../db/magazines.db")` inside `try`/`except sqlite3.Error`, closed in `finally`.
-- **Task 2** — `publishers` (name UNIQUE NOT NULL), `magazines` (name UNIQUE NOT NULL, `publisher_id` NOT NULL FK to publishers, since one publisher has many magazines), `subscribers` (name and address NOT NULL, not unique), `subscriptions` (join table with FKs to subscribers and magazines, `expiration_date` TEXT NOT NULL).
-- **Task 3** — `conn.execute("PRAGMA foreign_keys = 1")` right after connecting. `add_publisher`, `add_magazine`, `add_subscriber`, `add_subscription`, all with `?` parameters. Each one checks for an existing row first; `add_subscriber` checks name **and** address together, so two different Maria Lopez rows at different addresses are allowed. 3 publishers, 5 magazines, 4 subscribers, 5 subscriptions, then `conn.commit()`.
-- **Task 4** — `SELECT * FROM subscribers`, `SELECT * FROM magazines ORDER BY name`, and a `JOIN` of magazines and publishers filtered to Conde Nast. Each result is printed row by row.
-- **Task 5** — `pd.read_sql_query` of `line_item_id, quantity, product_id, product_name, price` with `ON line_items.product_id = products.product_id`. `df['total'] = df['quantity'] * df['price']`, then `groupby('product_id').agg({'line_item_id': 'count', 'total': 'sum', 'product_name': 'first'})`, sorted by `product_name`, written to `order_summary.csv`. I round `total` to 2 decimals before writing so the CSV doesn't have values like `3263.7000000000003`.
 
 ## Sample output
 
@@ -120,6 +113,14 @@ product_id,line_item_id,total,product_name
 55,19,818.12,Chair
 8,12,186.88,Concrete Cheese
 ```
+
+## Notes
+
+- **Task 1** — `sqlite3.connect("../db/magazines.db")` inside `try`/`except sqlite3.Error`, closed in `finally`.
+- **Task 2** — `publishers` (name UNIQUE NOT NULL), `magazines` (name UNIQUE NOT NULL, `publisher_id` NOT NULL FK to publishers, since one publisher has many magazines), `subscribers` (name and address NOT NULL, not unique), `subscriptions` (join table with FKs to subscribers and magazines, `expiration_date` TEXT NOT NULL).
+- **Task 3** — `conn.execute("PRAGMA foreign_keys = 1")` right after connecting. `add_publisher`, `add_magazine`, `add_subscriber`, `add_subscription`, all with `?` parameters. Each one checks for an existing row first; `add_subscriber` checks name **and** address together, so two different Maria Lopez rows at different addresses are allowed. 3 publishers, 5 magazines, 4 subscribers, 5 subscriptions, then `conn.commit()`.
+- **Task 4** — `SELECT * FROM subscribers`, `SELECT * FROM magazines ORDER BY name`, and a `JOIN` of magazines and publishers filtered to Conde Nast. Each result is printed row by row.
+- **Task 5** — `pd.read_sql_query` of `line_item_id, quantity, product_id, product_name, price` with `ON line_items.product_id = products.product_id`. `df['total'] = df['quantity'] * df['price']`, then `groupby('product_id').agg({'line_item_id': 'count', 'total': 'sum', 'product_name': 'first'})`, sorted by `product_name`, written to `order_summary.csv`. I round `total` to 2 decimals before writing so the CSV doesn't have values like `3263.7000000000003`.
 
 ## Requirements checklist
 
