@@ -1,0 +1,25 @@
+Task 5 - Ethical web scraping
+Source: https://en.wikipedia.org/robots.txt (I pulled the live file on Dec 10, 2026. It was about 700 lines.)
+
+1. Which sections of the website are restricted for crawling?
+
+For every user agent (User-agent: *) these are blocked:
+- /w/ - the MediaWiki scripts (index.php edit pages, history, diffs). A few things inside it are allowed again: /w/load.php? and /w/api.php?action=mobileview&, plus /w/rest.php/site/v1/sitemap.
+- /api/ - the REST API, except the docs page /api/rest_v1/?doc.
+- /trap/ - I think this is a honeypot. A bot that ignores robots.txt and goes there can get flagged.
+- /wiki/Special: pages (and the German/Norwegian spellings Spezial: and Spesial:, plus the URL-encoded %3A versions). These are search, recent changes, random page and other generated pages.
+- A long list of community and admin pages, mostly deletion and dispute pages. Examples: Wikipedia:Articles_for_deletion/, Wikipedia:Requests_for_adminship/, Wikipedia:Requests_for_arbitration/, Wikipedia:Copyright_problems, Wikipedia:Sockpuppet_investigations, Wikipedia:Long-term_abuse, the noticeboards, and their talk pages. There are also blocked pages for other languages (German Löschkandidaten, Spanish Consultas_de_borrado, Finnish user pages, etc).
+
+The comment says friendly, slow bots are welcome on article pages but not on dynamically generated pages. So normal /wiki/Article_name pages are fine to crawl.
+
+2. Are there specific rules for certain user agents?
+
+Yes. 33 user agents have their own section:
+- Blocked from the whole site (Disallow: /): MJ12bot, Mediapartners-Google*, UbiCrawler, DOC, Zao, Zealbot, MSIECrawler, SiteSnagger, WebStripper, WebCopier, Fetch, Offline Explorer, Teleport, TeleportPro, WebZIP, linko, HTTrack, Microsoft.URL.Control, Xenu, larbin, libwww, ZyBORG, Download Ninja, fast, wget, grub-client, k2spider, NPBot, WebReaper, and sitecheck.internetseer.com. Most of these are site copiers or bots that went too fast. MJ12bot was blocked for ignoring 429 rate limit responses.
+- Allowed everywhere (empty Disallow): IsraBot and Orthogaffe, which are Wikipedia work bots.
+- SemrushBot is not blocked but has Crawl-delay: 5, so it should wait 5 seconds between requests.
+- Everyone else falls under User-agent: * with the rules from question 1.
+
+3. Why do websites use robots.txt?
+
+robots.txt is how a site tells automated programs which parts they can crawl and how fast. Wikipedia uses it to keep bots off pages that are expensive to generate (search, special pages, the API) and off pages that could hurt real people if they showed up in search results, like deletion debates. It isn't enforced by anything technical, so following it is on the scraper. Checking it first, going slow, and staying out of blocked paths is the difference between scraping ethically and abusing a site someone else pays to run.
