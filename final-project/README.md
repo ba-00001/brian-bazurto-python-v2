@@ -34,7 +34,8 @@ The notebook does not hard-code that path. It searches `/kaggle/input` for any `
 |---|---|---|
 | 5 | Loading, inspection, data cleaning | Done |
 | 6 | Wrangling, aggregation, feature engineering | Done |
-| 7+ | Visualization, analysis, conclusions | Pending |
+| 7 | Visualization (6 charts, each with a written insight) | Done |
+| 8 | Conclusions, limitations, reproducibility, final submission | Done |
 
 ## Checklist
 
@@ -61,8 +62,24 @@ The notebook does not hard-code that path. It searches `/kaggle/input` for any `
 - [x] **Feature engineering:** `Profit Margin`, `Days to Ship`, `Discount Band` (`pd.cut`), `Order Year`/`Order Month`, `Is Loss` (`apply`), `Ship Speed` (`map`)
 - [x] Markdown summary of the transformations, why I chose them, and what the aggregations showed
 
-### Coming in Week 7+
+### Week 7: visualization
 
-- [ ] 3+ visualizations with explanations
-- [ ] At least 3 conclusions backed by charts and text
-- [ ] Limitations and final summary
+- [x] 6 charts, each a different type, with a title, labeled axes (units on money and percent axes) and a legend where color means something:
+  1. **Bar:** total profit by sub-category, colored by category, margin printed on each bar
+  2. **Box plot:** profit margin per line by discount band, with median and loss rate per band
+  3. **Heat map:** profit margin by market x category (diverging scale centered at 0%)
+  4. **Line:** monthly sales and profit, plus monthly margin in its own panel (no dual axis)
+  5. **Scatter:** average discount vs. margin by country, sized by sales, colored by market (r = -0.95)
+  6. **Histogram:** days to ship by ship mode
+- [x] Same color for the same thing in every chart (category, ship mode, market)
+- [x] A markdown cell after each chart explaining the insight with the actual numbers
+- [x] Plot helpers as functions (`label_chart()`, `dollars()`, `margin_table()`)
+
+### Week 8: finalize the Kaggle capstone
+
+- [x] **Conclusions:** 4 conclusions tied to the main question (what drives profit), each pointing to the charts that back it up
+- [x] **Limitations:** synthetic-looking data (98 of 147 countries use one discount on every line), discount and country tangled together, per-market Customer IDs, reused Product IDs, no cost/returns data, small Canada sample, short time range
+- [x] **Reproducibility:** dependencies listed, how to run on Kaggle / Colab / locally, and a cell that prints the library versions
+- [x] Checked against the full Kaggle capstone rubric: functions, `read_csv`, `head()`/`tail()`/`info()`, type conversion, `dropna`/`fillna`, duplicates, 2+ extracted features, 2+ aggregations, 3+ varied charts, 3+ conclusions
+- [x] Runs top to bottom with no errors
+- [ ] Saved version on Kaggle and shared link submitted (done on Kaggle)
