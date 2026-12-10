@@ -10,22 +10,23 @@ This README is the single link I submit for Week 11. Every deliverable is linked
 
 | Deliverable | Link |
 |---|---|
-| **Web scraping capstone** — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
-| **Final pull request** (Streamlit dashboard) | [ctd-weather-scraping-capstone#3](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/3) |
-| Earlier capstone PRs | [#1 scraping + cleaning](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/1), [#2 database](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
-| Capstone README (setup, screenshot) | [README](https://github.com/ba-00001/ctd-weather-scraping-capstone/blob/week11-dashboard/README.md) |
-| Optional Plotly warm-up — pull request | [#17](https://github.com/ba-00001/brian-bazurto-python-v2/pull/17) |
+| **Pull request** (code + review) | [#17](https://github.com/ba-00001/brian-bazurto-python-v2/pull/17) |
 | Warm-up folder | [assignment11/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment11/assignment11) |
 | `wind.html` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment11/assignment11/wind.html) |
 | `wind.py` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment11/assignment11/wind.py) |
 | `wind_screenshot.png` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment11/assignment11/wind_screenshot.png) |
+| Web scraping capstone — repository | [ctd-weather-scraping-capstone](https://github.com/ba-00001/ctd-weather-scraping-capstone) |
+| Final pull request (Streamlit dashboard) | [ctd-weather-scraping-capstone#3](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/3) |
+| Earlier capstone PRs | [#1 scraping + cleaning](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/1), [#2 database](https://github.com/ba-00001/ctd-weather-scraping-capstone/pull/2) |
+| Capstone README (setup, screenshot) | [README](https://github.com/ba-00001/ctd-weather-scraping-capstone/blob/main/README.md) |
+| AI review (AIRHub) | Passed, no revision needed (Dec 10, 2026) |
 | Mindset response | [Managing Imposter Syndrome](#mindset-response--managing-imposter-syndrome) |
 | Lesson page (CTD Learns) | [Week 11](https://classes.codethedream.org/course/python-100-v2/python-for-data-analysis-26.4?week=11&lesson=Advanced%20Data%20Visualization%20Techniques) |
 
 ## Files
 
-| File | What it is | Tasks |
-|------|------------|-------|
+| File | What it does | Task |
+|------|--------------|------|
 | [`wind.py`](wind.py) | Loads the data, prints first/last 10 rows, cleans `strength`, builds the scatter, writes `wind.html` | 1–4 |
 | [`wind.html`](wind.html) | The interactive chart (hover, zoom, click legend entries to hide directions). Loads plotly.js from the CDN, so it needs internet to display | 4 |
 | [`wind_screenshot.png`](wind_screenshot.png) | Screenshot of `wind.html` open in Chrome | 4 |
@@ -38,15 +39,6 @@ cd assignment11
 python wind.py
 # then open wind.html in a browser
 ```
-
-## Task summary
-
-- **Task 1** — `df = pldata.wind(return_type='pandas')` (boilerplate as given), then `df.head(10)` and `df.tail(10)` printed. 128 rows: 16 directions x 8 strength ranges.
-- **Task 2** — `strength` is text like `0-1`, `4-5`, `6+`. `str.replace(r"[-+].*$", "", regex=True)` cuts off everything from the `-` or `+`, then `.astype(float)`. So each range becomes its lower end (`0-1` -> 0.0, `6+` -> 6.0). The dataset has both `4-4` and `4-5`, so both end up as 4.0.
-- **Task 3** — `px.scatter(df, x="strength", y="frequency", color="direction")` with a title and axis labels.
-- **Task 4** — `fig.write_html("wind.html", include_plotlyjs="cdn")`. With the full plotly.js embedded the file was about 4.8 MB, with the CDN it's about 17 KB. Opened it in Chrome: 16 traces (one per direction) and the legend shows N through NNW.
-
-![wind.html in Chrome](wind_screenshot.png)
 
 ## Sample output
 
@@ -69,6 +61,15 @@ dtype: object
 [0. 1. 2. 3. 4. 5. 6.]
 Saved wind.html
 ```
+
+## Notes
+
+- **Task 1** — `df = pldata.wind(return_type='pandas')` (boilerplate as given), then `df.head(10)` and `df.tail(10)` printed. 128 rows: 16 directions x 8 strength ranges.
+- **Task 2** — `strength` is text like `0-1`, `4-5`, `6+`. `str.replace(r"[-+].*$", "", regex=True)` cuts off everything from the `-` or `+`, then `.astype(float)`. So each range becomes its lower end (`0-1` -> 0.0, `6+` -> 6.0). The dataset has both `4-4` and `4-5`, so both end up as 4.0.
+- **Task 3** — `px.scatter(df, x="strength", y="frequency", color="direction")` with a title and axis labels.
+- **Task 4** — `fig.write_html("wind.html", include_plotlyjs="cdn")`. With the full plotly.js embedded the file was about 4.8 MB, with the CDN it's about 17 KB. Opened it in Chrome: 16 traces (one per direction) and the legend shows N through NNW.
+
+![wind.html in Chrome](wind_screenshot.png)
 
 ## Requirements checklist
 
