@@ -1,0 +1,31 @@
+Task 6 - Challenges
+
+1. The OWASP page changed. The assignment says to scrape the top 10 from
+https://owasp.org/www-project-top-ten/, but when I opened it in dev tools the list
+of 10 risks wasn't there anymore. The page was redesigned and now only has links
+like "OWASP Top 10 2025" and "OWASP Top 10 2021". My first XPath found 0 items.
+I fixed it by having the script check the project page first, and if it doesn't
+find 10 entries, use XPath to find the "OWASP Top 10 20xx" link, follow it
+(it redirects to top10.owasp.org/2025/) and scrape the list there.
+
+2. Duplicate links on the 2025 page. Each risk shows up twice, once in the left
+sidebar ("A01 Broken Access Control") and once in the main list
+("A01:2025 - Broken Access Control"). My XPath only matches text that starts with
+A0/A10 and has ":20" in it, so the sidebar links get skipped. I also keep a set of
+hrefs so nothing gets added twice.
+
+3. Driver version mismatch. The machine already had an old chromedriver (147) on
+the PATH and Chrome is 158. Using that driver failed with "This version of
+ChromeDriver only supports Chrome version 147". webdriver_manager downloads the
+driver that matches the installed Chrome, so I kept ChromeDriverManager().install()
+like the lesson shows.
+
+4. Headless Chrome crashed on start ("Chrome instance exited"). I was running on a
+Linux box as root and Chrome won't start its sandbox there. Adding --no-sandbox
+(and --disable-dev-shm-usage) fixed it. I also set a normal browser user-agent
+because headless Chrome puts "HeadlessChrome" in its default one.
+
+5. Truncated titles on Books to Scrape. The link text cuts long titles off with
+"...". The full title is in the a tag's title attribute, so I used
+get_attribute("title"). The rating isn't text at all, it's the second word in the
+class ("star-rating Three"), so I split the class string and kept the other word.
