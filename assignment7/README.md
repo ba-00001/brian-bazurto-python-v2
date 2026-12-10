@@ -10,29 +10,32 @@ This README is the single link I submit for Week 7. Every deliverable is linked 
 
 | Deliverable | Link |
 |---|---|
-| **Kaggle notebook** (public, run with outputs) | [ctd-assignment-7](https://www.kaggle.com/code/acerpc/ctd-assignment-7) |
-| Colab copy (same code, public) | [Open in Colab](https://colab.research.google.com/drive/1ktYfk70oqnWD5eTU39JIO9MniOcywcTa) |
-| **Capstone / final project** — Kaggle (public) | [ctd-python-data-pipeline](https://www.kaggle.com/code/acerpc/ctd-python-data-pipeline) |
-| Capstone — Colab copy (public) | [Open in Colab](https://colab.research.google.com/drive/1MGrfPSqD2yLZY86RXmLpCQTX4MDXH3wu) |
-| Capstone — notebook source + README | [final-project/](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment7/final-project/README.md) |
-| Pull request (code + review) | [#13](https://github.com/ba-00001/brian-bazurto-python-v2/pull/13) |
+| **Pull request** (code + review) | [#13](https://github.com/ba-00001/brian-bazurto-python-v2/pull/13) |
 | Folder on branch `assignment7` | [assignment7/](https://github.com/ba-00001/brian-bazurto-python-v2/tree/assignment7/assignment7) |
 | `CTD_Assignment_7.ipynb` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment7/assignment7/CTD_Assignment_7.ipynb) |
 | `CTD_Assignment_7_Colab.ipynb` | [view](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment7/assignment7/CTD_Assignment_7_Colab.ipynb) |
+| Kaggle notebook (public, run with outputs) | [ctd-assignment-7](https://www.kaggle.com/code/acerpc/ctd-assignment-7) |
+| Colab copy (same code, public) | [Open in Colab](https://colab.research.google.com/drive/1ktYfk70oqnWD5eTU39JIO9MniOcywcTa) |
+| Capstone / final project — Kaggle (public) | [ctd-python-data-pipeline](https://www.kaggle.com/code/acerpc/ctd-python-data-pipeline) |
+| Capstone — Colab copy (public) | [Open in Colab](https://colab.research.google.com/drive/1MGrfPSqD2yLZY86RXmLpCQTX4MDXH3wu) |
+| Capstone — notebook source + README | [final-project/](https://github.com/ba-00001/brian-bazurto-python-v2/blob/assignment7/final-project/README.md) |
+| AI review (AIRHub) | Passed, no revision needed (Dec 10, 2026) |
 | Mindset response | [Accessibility](#mindset-response--accessibility) |
 | Lesson page (CTD Learns) | [Week 7](https://classes.codethedream.org/course/python-100-v2/python-for-data-analysis-26.4?week=7&lesson=Intro%20to%20Data%20Visualization) |
 
 ## Files
 
-| File | What it is | Tasks |
-|------|------------|-------|
+| File | What it does | Task |
+|------|--------------|------|
 | [`CTD_Assignment_7.ipynb`](CTD_Assignment_7.ipynb) | Notebook source imported into Kaggle. Outputs are cleared here; the run with outputs is the Kaggle notebook linked above | 1–7 |
 | [`CTD_Assignment_7_Colab.ipynb`](CTD_Assignment_7_Colab.ipynb) | Same notebook for Google Colab: the first cell downloads the dataset with `kagglehub` into `/content/kaggle_input` | all |
 | [`../final-project/`](../final-project/README.md) | Capstone notebook (Global Superstore) with the Week 7 charts, conclusions and limitations | 8 |
 
 The notebook reads the data from `/kaggle/input` (it falls back to a local `./data/` folder, which is git-ignored, for offline runs).
 
-## Kaggle setup
+## How to run
+
+The notebook runs on Kaggle:
 
 1. Kaggle → **Create** → **Notebook** → **File** → **Import Notebook** → upload `CTD_Assignment_7.ipynb`. Rename it `CTD_Assignment_7` if needed.
 2. Right sidebar → **Add Input** → **Datasets** → search "Diabetes Health Indicators Dataset" and add the one by **Alex Teboul**.
@@ -40,7 +43,32 @@ The notebook reads the data from `/kaggle/input` (it falls back to a local `./da
 4. **Save Version** (quick save, defaults).
 5. **Share** → **Public**, **Allow comments** on.
 
-## Task summary
+## Sample output
+
+From the Kaggle run (Tasks 2, 4 and 7):
+
+```
+Shape: (253680, 22)
+Diabetes_012 values: {0.0: 213703, 1.0: 4631, 2.0: 35346}
+
+       GenHlth    Health
+Age
+1.0   2.159825  2.840175
+2.0   2.167807  2.832193
+...
+12.0  2.716708  2.283292
+13.0  2.820941  2.179059
+
+BMI Quantile   share with diabetes
+1     0.046
+2     0.058
+3     0.080
+...
+9     0.243
+10    0.314
+```
+
+## Notes
 
 - **Task 1** — Markdown note on the columns I need: `Diabetes_012` is 0/1/2 (no diabetes, prediabetes, diabetes), `Age` is 13 buckets, not years, `GenHlth` goes 1–5 with 5 the worst, `PhysHlth` is bad-health days in the last month.
 - **Task 2** — `diabetes_012_health_indicators_BRFSS2015.csv` read into `diabetes` (253,680 rows × 22 columns), `head()` printed.
